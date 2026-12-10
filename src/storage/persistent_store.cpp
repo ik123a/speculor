@@ -43,7 +43,7 @@ bool RocksDbStore::is_open() const {
 
 bool RocksDbStore::put(const std::string& key, const std::vector<uint8_t>& value) {
     if (!pimpl->db) return false;
-    rocksdb::Status s = pimpl->db->Put(rocksdb::WriteOptions(), key, rocksdb::Slice(value.data(), value.size()));
+    rocksdb::Status s = pimpl->db->Put(rocksdb::WriteOptions(), key, rocksdb::Slice(reinterpret_cast<const char*>(value.data()), value.size()));
     return s.ok();
 }
 

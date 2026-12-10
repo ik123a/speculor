@@ -1,4 +1,5 @@
 #include "speculor/storage/serializer.hpp"
+#include <cstring>
 #include "speculor/adaptive/threshold_engine.hpp"
 #include "speculor/core/engine.hpp"
 #include "speculor/detectors/bloom_detector.hpp"

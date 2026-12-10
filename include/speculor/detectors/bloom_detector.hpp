@@ -1,4 +1,5 @@
 #pragma once
+#include <mutex>
 #include "speculor/detectors/detector_base.hpp"
 #include <vector>
 #include <cstdint>

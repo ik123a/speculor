@@ -1,4 +1,5 @@
 #pragma once
+#include <mutex>
 #include "speculor/plugin/plugin_base.hpp"
 #include <string>
 #include <vector>

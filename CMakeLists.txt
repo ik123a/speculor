@@ -22,6 +22,8 @@ find_package(flatbuffers CONFIG REQUIRED)
 find_package(zstd CONFIG REQUIRED)
 find_package(lz4 CONFIG REQUIRED)
 find_package(RocksDB CONFIG REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
+find_package(yaml-cpp CONFIG REQUIRED)
 find_package(GTest CONFIG REQUIRED)
 find_package(benchmark CONFIG REQUIRED)
 
@@ -66,6 +68,8 @@ target_link_libraries(speculor_core PUBLIC
     zstd::libzstd_static
     lz4::lz4
     RocksDB::rocksdb
+    nlohmann_json::nlohmann_json
+    yaml-cpp::yaml-cpp
 )
 
 set_target_properties(speculor_core PROPERTIES
@@ -91,6 +95,7 @@ if(SPECULOR_BUILD_TESTS)
     enable_testing()
     add_executable(speculor_tests
         tests/unit/test_bloom.cpp
+        tests/unit/test_config.cpp
         tests/unit/test_cms.cpp
         tests/unit/test_kdtree.cpp
         tests/unit/test_engine.cpp
