@@ -12,7 +12,8 @@
     "zstd",
     "lz4",
     "rocksdb",
-    "nlohmann-json"
+    "nlohmann-json",
+    "yaml-cpp"
   ],
   "features": {
     "rest": {

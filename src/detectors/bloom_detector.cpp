@@ -1,4 +1,5 @@
 #include "speculor/detectors/bloom_detector.hpp"
+#include <cstring>
 #include <cstdint>
 #include <random>
 #include <mutex>

@@ -1,4 +1,5 @@
 #include "speculor/detectors/cms_detector.hpp"
+#include <cstring>
 #include <vector>
 #include <cstdint>
 #include <memory>
@@ -46,13 +47,16 @@ void CountMinSketch::clear() {
 std::vector<uint8_t> CountMinSketch::serialize() const {
     std::vector<uint8_t> data;
     // Serialize width and depth
-    data.insert(data.end(), reinterpret_cast<uint8_t*>(&width_), sizeof(size_t));
-    data.insert(data.end(), reinterpret_cast<uint8_t*>(&depth_), sizeof(size_t));
+    data.insert(data.end(), reinterpret_cast<const uint8_t*>(&width_),
+                        reinterpret_cast<const uint8_t*>(&width_) + sizeof(size_t));
+    data.insert(data.end(), reinterpret_cast<const uint8_t*>(&depth_),
+                        reinterpret_cast<const uint8_t*>(&depth_) + sizeof(size_t));
     // Serialize table
     for (size_t i = 0; i < depth_; ++i) {
         for (size_t j = 0; j < width_; ++j) {
             uint32_t val = table_[i][j];
-            data.insert(data.end(), reinterpret_cast<uint8_t*>(&val), sizeof(uint32_t));
+            data.insert(data.end(), reinterpret_cast<const uint8_t*>(&val),
+                        reinterpret_cast<const uint8_t*>(&val) + sizeof(uint32_t));
         }
     }
     return data;

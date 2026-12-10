@@ -2,6 +2,7 @@
 #include "speculor/detectors/detector_base.hpp"
 #include <vector>
 #include <memory>
+#include <mutex>
 #include <string>
 
 namespace speculor {

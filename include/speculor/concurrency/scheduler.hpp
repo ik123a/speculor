@@ -1,4 +1,6 @@
 #pragma once
+#include <string>
+#include <mutex>
 #include <functional>
 #include <vector>
 #include <thread>

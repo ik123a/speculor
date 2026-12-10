@@ -202,23 +202,29 @@ std::vector<uint8_t> KDTreeDetector::serialize() const {
 
     uint64_t mp = max_points_;
     uint64_t kn = k_neighbors_;
-    data.insert(data.end(), reinterpret_cast<uint8_t*>(&mp), sizeof(uint64_t));
-    data.insert(data.end(), reinterpret_cast<uint8_t*>(&kn), sizeof(uint64_t));
+    data.insert(data.end(), reinterpret_cast<const uint8_t*>(&mp),
+                        reinterpret_cast<const uint8_t*>(&mp) + sizeof(uint64_t));
+    data.insert(data.end(), reinterpret_cast<const uint8_t*>(&kn),
+                        reinterpret_cast<const uint8_t*>(&kn) + sizeof(uint64_t));
 
     // Serialize tree
     std::vector<uint8_t> tree_data = tree_.serialize();
     uint64_t tree_size = tree_data.size();
-    data.insert(data.end(), reinterpret_cast<uint8_t*>(&tree_size), sizeof(uint64_t));
+    data.insert(data.end(), reinterpret_cast<const uint8_t*>(&tree_size),
+                        reinterpret_cast<const uint8_t*>(&tree_size) + sizeof(uint64_t));
     data.insert(data.end(), tree_data.begin(), tree_data.end());
 
     // Serialize recent points
     uint64_t size = recent_points_.size();
-    data.insert(data.end(), reinterpret_cast<uint8_t*>(&size), sizeof(uint64_t));
+    data.insert(data.end(), reinterpret_cast<const uint8_t*>(&size),
+                        reinterpret_cast<const uint8_t*>(&size) + sizeof(uint64_t));
     for (const auto& point : recent_points_) {
         uint64_t pt_size = point.size();
-        data.insert(data.end(), reinterpret_cast<uint8_t*>(&pt_size), sizeof(uint64_t));
+        data.insert(data.end(), reinterpret_cast<const uint8_t*>(&pt_size),
+                        reinterpret_cast<const uint8_t*>(&pt_size) + sizeof(uint64_t));
         for (double val : point) {
-            data.insert(data.end(), reinterpret_cast<uint8_t*>(&val), sizeof(double));
+            data.insert(data.end(), reinterpret_cast<const uint8_t*>(&val),
+                        reinterpret_cast<const uint8_t*>(&val) + sizeof(double));
         }
     }
 

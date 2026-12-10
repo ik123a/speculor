@@ -144,7 +144,7 @@ std::optional<Alert> SpeculorEngine::generate_alert(const Event& event) {
     double score = pipeline_.score(event);
     threshold_.update(score);
 
-    if (threshold_.exceeds_threshold(score)) {
+    if (score > 0.0 && threshold_.exceeds_threshold(score)) {
         Severity sev = Severity::Medium;
         if (score > 0.9) sev = Severity::Critical;
         else if (score > 0.8) sev = Severity::High;

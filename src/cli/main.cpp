@@ -1,7 +1,7 @@
 #include "speculor/core/engine.hpp"
 #include "speculor/core/event.hpp"
 #include "speculor/core/config.hpp"
-#include <CLI11.hpp>
+#include <CLI/CLI.hpp>
 #include <iostream>
 #include <fstream>
 #include <nlohmann/json.hpp>
