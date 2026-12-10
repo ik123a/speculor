@@ -11,6 +11,9 @@
 namespace speculor {
 
 ThreadPool::ThreadPool(size_t num_threads) {
+    if (num_threads == 0) {
+        throw std::invalid_argument("ThreadPool requires at least one worker");
+    }
     for (size_t i = 0; i < num_threads; ++i) {
         workers_.emplace_back([this] {
             worker_loop();

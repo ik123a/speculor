@@ -99,6 +99,10 @@ if(SPECULOR_BUILD_TESTS)
     )
     target_link_libraries(speculor_tests PRIVATE speculor_core GTest::gtest_main)
     add_test(NAME speculor_unit_tests COMMAND speculor_tests)
+
+    add_executable(speculor_thread_pool_lifecycle_test tests/unit/test_thread_pool_lifecycle.cpp)
+    target_link_libraries(speculor_thread_pool_lifecycle_test PRIVATE speculor_core)
+    add_test(NAME speculor_thread_pool_lifecycle COMMAND speculor_thread_pool_lifecycle_test)
 endif()
 
 # Benchmarks

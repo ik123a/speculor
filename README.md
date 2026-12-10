@@ -140,3 +140,12 @@ You can run the Speculor anomaly detection REST server in a containerized enviro
 
 Persistent state snapshots are saved in the RocksDB database, which is mounted and persisted on the host machine using a named volume (`speculor-data`).
 
+
+### Worker lifecycle smoke without optional packages
+
+```bash
+g++ -std=c++17 -pthread -Iinclude src/concurrency/thread_pool.cpp tests/unit/test_thread_pool_lifecycle.cpp -o /tmp/speculor-thread-pool-test
+/tmp/speculor-thread-pool-test
+```
+
+The smoke verifies that zero-worker construction is rejected, pending work drains on shutdown, and new work is rejected after shutdown. The full engine, CLI, REST server, and CTest targets still require the development dependencies listed in the build instructions.

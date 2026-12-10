@@ -8,6 +8,7 @@
 #include <functional>
 #include <memory>
 #include <atomic>
+#include <stdexcept>
 
 namespace speculor {
 
@@ -16,7 +17,7 @@ public:
     explicit ThreadPool(size_t num_threads);
     ~ThreadPool();
 
-    // Enqueue a task and get a future for its result
+    // Enqueue a task and get a future. Throws if stop() has begun.
     template<typename Func, typename... Args>
     auto enqueue(Func&& func, Args&&... args) -> std::future<decltype(func(args...))> {
         using ReturnType = decltype(func(args...));
@@ -26,6 +27,9 @@ public:
         std::future<ReturnType> result = task->get_future();
         {
             std::unique_lock<std::mutex> lock(queue_mutex_);
+            if (stop_) {
+                throw std::runtime_error("Cannot enqueue a task after the thread pool has stopped");
+            }
             tasks_.emplace([task]() { (*task)(); });
         }
         condition_.notify_one();
